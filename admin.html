@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Aroma - Administración</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+     <link rel="stylesheet" href="estilos/admin.css">
+</head>
+<body>
+      <div class="admin-container">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <h2>Dulce Aroma</h2>
+                <p>Panel administrativo</p>
+            </div>
+
+            <nav class="menu">
+                <a href="#inicio" class="menu-link activo"><i class="fa-solid fa-chart-pie"></i> Inicio</a>
+                <a href="#productos" class="menu-link"><i class="fa-solid fa-cake-candles"></i> Productos</a>
+                <a href="#pedidos" class="menu-link"><i class="fa-solid fa-bag-shopping"></i> Pedidos</a>
+            </nav>
+
+            <button id="btnCerrarSesion" class="btn-cerrar">
+                <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+            </button>
+
+        </aside>
+
+
+        <main class="contenido">
+
+            <header class="encabezado">
+
+                <button id="btnMenu" class="btn-menu" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+
+                <div>
+                    <h1><i class="fa-solid fa-gauge-high"></i> Panel de administración</h1>
+                    <p>Bienvenido a Dulce Aroma</p>
+                </div>
+
+            </header>
+
+
+            <section id="inicio">
+
+                <h2 class="titulo-seccion">Resumen general</h2>
+
+                <div class="tarjetas-resumen">
+
+                    <article class="tarjeta">
+                        <p><i class="fa-solid fa-box-open"></i> Total de productos</p>
+                        <h3 id="totalProductos">0</h3>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p><i class="fa-solid fa-clipboard-list"></i> Productos registrados</p>
+                        <h3 id="productosRegistrados">0</h3>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p><i class="fa-solid fa-receipt"></i> Total de pedidos</p>
+                        <h3 id="totalPedidos">0</h3>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <section id="productos">
+
+                <h2 class="titulo-seccion"><i class="fa-solid fa-cake-candles"></i> Administrar productos</h2>
+
+                <!-- FORMULARIO -->
+                <div class="panel">
+
+                    <h3><i class="fa-solid fa-circle-plus"></i> Registrar nuevo producto</h3>
+
+                    <form id="formProducto">
+
+                        <div class="form-grid">
+
+                            <div class="campo">
+                                <label for="nombreProducto"><i class="fa-solid fa-tag"></i> Nombre del producto</label>
+                                <input
+                                    type="text"
+                                    id="nombreProducto"
+                                    placeholder="Ej. Torta de chocolate"
+                                    maxlength="80"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="precioProducto"><i class="fa-solid fa-money-bill-wave"></i> Precio (S/)</label>
+                                <input
+                                    type="number"
+                                    id="precioProducto"
+                                    placeholder="Ej. 45.00"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo campo-completo">
+                                <label for="descripcionProducto"><i class="fa-solid fa-align-left"></i> Descripción</label>
+                                <textarea
+                                    id="descripcionProducto"
+                                    placeholder="Describe el producto"
+                                    maxlength="250"
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <div class="campo campo-completo">
+                                <label for="imagenProducto"><i class="fa-solid fa-image"></i> Imagen del producto</label>
+                                <input type="file" id="imagenProducto" accept="image/png, image/jpeg, image/webp" required>
+                                <small>PNG, JPG o WEBP. Máximo 2 MB.</small>
+                                <img id="vistaPrevia" class="vista-previa oculto" alt="Vista previa de la imagen seleccionada">
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn-guardar">
+                            <i class="fa-solid fa-floppy-disk"></i> Registrar producto
+                        </button>
+
+                        <p id="mensajeProducto" class="mensaje"></p>
+
+                    </form>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3><i class="fa-solid fa-list"></i> Lista de productos</h3>
+
+                    <div class="tabla-contenedor">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Producto</th>
+                                    <th>Descripción</th>
+                                    <th>Precio</th>
+                                    <th>Imagen</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tablaProductos">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="sinProductos" class="sin-productos">
+                        Todavía no hay productos registrados.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+    <script src="../js/datos.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>
