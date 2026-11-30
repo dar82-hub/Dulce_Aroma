@@ -19,7 +19,10 @@
 html {
     scroll-behavior: smooth;
 }
-
+.file{
+    padding: 12px;
+    
+}
 body {
     font-family: Arial, sans-serif;
     background-color: var(--crema);
@@ -79,6 +82,16 @@ body {
     font-size: 14px;
 }
 
+.menu-link i,
+.btn-cerrar i,
+.titulo-seccion i,
+.panel h3 i,
+.encabezado h1 i,
+.tarjeta p i {
+    width: 20px;
+    text-align: center;
+}
+
 .menu-link:hover,
 .menu-link.activo {
     background-color: var(--rosa-claro);
@@ -103,7 +116,6 @@ body {
     background-color: var(--rosa);
 }
 
-/* CONTENIDO */
 
 .contenido {
     flex: 1;

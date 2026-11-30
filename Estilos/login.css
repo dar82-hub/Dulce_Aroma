@@ -93,6 +93,16 @@ body {
     margin-bottom: 10px;
 }
 
+.formulario-contenido h2 i,
+.campo label i {
+    color: var(--marron);
+}
+
+.btn-login i,
+.volver i {
+    margin-right: 6px;
+}
+
 .subtitulo {
     color: #8b7770;
     font-size: 14px;
