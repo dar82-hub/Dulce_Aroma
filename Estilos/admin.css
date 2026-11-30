@@ -7,8 +7,12 @@
     --blanco: #ffffff;
     --texto: #5c4b43;
 }
-
-/* GENERAL */
+.icon{
+    width: 80px;     
+  height: 80px;     
+  border-radius: 50%;
+  object-fit: cover
+}
 
 * {
     margin: 0;
@@ -152,7 +156,6 @@ body {
     cursor: pointer;
 }
 
-/* TÍTULOS */
 
 .titulo-seccion {
     color: var(--marron-oscuro);
@@ -160,7 +163,6 @@ body {
     margin-bottom: 18px;
 }
 
-/* RESUMEN */
 
 .tarjetas-resumen {
     display: grid;
@@ -203,7 +205,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* FORMULARIO */
 
 .form-grid {
     display: grid;
