@@ -1,0 +1,405 @@
+:root {
+    --crema: #fff8ef;
+    --rosa: #e8b9b7;
+    --rosa-claro: #f8e5df;
+    --marron: #795548;
+    --marron-oscuro: #513b32;
+    --blanco: #ffffff;
+    --texto: #5c4b43;
+}
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--crema);
+    color: var(--texto);
+}
+
+.admin-container {
+    display: flex;
+    min-height: 100px;
+}
+
+
+
+.sidebar {
+    width: 245px;
+    background-color: var(--blanco);
+    border-right: 1px solid #eadbd3;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    text-align: center;
+    padding: 10px 0 30px;
+    border-bottom: 1px solid #eee2dc;
+}
+
+.logo h2 {
+    color: var(--marron);
+    font-size: 23px;
+}
+
+.logo p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #9b8278;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.menu-link {
+    display: block;
+    padding: 13px;
+    border-radius: 6px;
+
+    text-decoration: none;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.menu-link:hover,
+.menu-link.activo {
+    background-color: var(--rosa-claro);
+    color: var(--marron-oscuro);
+}
+
+.btn-cerrar {
+    margin-top: auto;
+    padding: 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: var(--rosa-claro);
+    color: var(--marron-oscuro);
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cerrar:hover {
+    background-color: var(--rosa);
+}
+
+/* CONTENIDO */
+
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.encabezado h1 {
+    color: var(--marron-oscuro);
+    font-size: 25px;
+}
+
+.encabezado p {
+    margin-top: 6px;
+    color: #927d73;
+    font-size: 14px;
+}
+
+.btn-menu {
+    display: none;
+    border: none;
+    background: var(--rosa-claro);
+    color: var(--marron);
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* TÍTULOS */
+
+.titulo-seccion {
+    color: var(--marron-oscuro);
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* RESUMEN */
+
+.tarjetas-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid #eadbd3;
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.tarjeta p {
+    color: #927d73;
+    font-size: 14px;
+}
+
+.tarjeta h3 {
+    color: var(--marron);
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+/* PANELES */
+
+.panel {
+    background-color: var(--blanco);
+    border: 1px solid #eadbd3;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.panel h3 {
+    color: var(--marron-oscuro);
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* FORMULARIO */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #e5d5ce;
+    border-radius: 5px;
+
+    background-color: var(--crema);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    border-color: var(--rosa);
+}
+
+.campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.btn-guardar {
+    margin-top: 18px;
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: var(--marron);
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-guardar:hover {
+    background-color: var(--marron-oscuro);
+}
+
+.mensaje {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.oculto {
+    display: none;
+}
+
+.vista-previa {
+    display: block;
+    width: min(260px, 100%);
+    height: 160px;
+    margin-top: 10px;
+    object-fit: cover;
+    border: 1px solid #e5d5ce;
+    border-radius: 6px;
+}
+
+.miniatura-producto {
+    width: 56px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* TABLA */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee2dc;
+    font-size: 13px;
+}
+
+th {
+    background-color: var(--rosa-claro);
+    color: var(--marron-oscuro);
+}
+
+.btn-eliminar {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #f8e5df;
+    color: #9b4038;
+    cursor: pointer;
+}
+
+.btn-eliminar:hover {
+    background-color: #f0c9c0;
+}
+
+.sin-productos {
+    text-align: center;
+    color: #927d73;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.seccion-pedidos p {
+    color: #927d73;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.aviso {
+    margin-top: 10px;
+    color: var(--marron) !important;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .contenido {
+        padding: 22px;
+    }
+
+    .tarjetas-resumen {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    .admin-container {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eadbd3;
+    }
+
+    .sidebar.mostrar {
+        display: flex;
+    }
+
+    .btn-menu {
+        display: block;
+    }
+
+    .contenido {
+        padding: 18px;
+    }
+
+    .encabezado h1 {
+        font-size: 20px;
+    }
+
+    .tarjetas-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}

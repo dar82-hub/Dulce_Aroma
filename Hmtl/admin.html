@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Aroma - Administración</title>
+     <link rel="stylesheet" href="../Estilos/admin.css">
+</head>
+<body>
+      <div class="admin-container">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <h2>Dulce Aroma</h2>
+                <p>Panel administrativo</p>
+            </div>
+
+            <nav class="menu">
+                <a href="#inicio" class="menu-link activo"> Inicio</a>
+                <a href="#productos" class="menu-link"> Productos</a>
+                <a href="#pedidos" class="menu-link"> Pedidos</a>
+            </nav>
+
+            <button id="btnCerrarSesion" class="btn-cerrar">
+                Cerrar sesión
+            </button>
+
+        </aside>
+
+
+        <main class="contenido">
+
+            <header class="encabezado">
+
+                <button id="btnMenu" class="btn-menu">☰</button>
+
+                <div>
+                    <h1>Panel de administración</h1>
+                    <p>Bienvenido a Dulce Aroma</p>
+                </div>
+
+            </header>
+
+
+            <section id="inicio">
+
+                <h2 class="titulo-seccion">Resumen general</h2>
+
+                <div class="tarjetas-resumen">
+
+                    <article class="tarjeta">
+                        <p>Total de productos</p>
+                        <h3 id="totalProductos">0</h3>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Productos registrados</p>
+                        <h3 id="productosRegistrados">0</h3>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Total de pedidos</p>
+                        <h3 id="totalPedidos">0</h3>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <section id="productos">
+
+                <h2 class="titulo-seccion">Administrar productos</h2>
+
+                <!-- FORMULARIO -->
+                <div class="panel">
+
+                    <h3>Registrar nuevo producto</h3>
+
+                    <form id="formProducto">
+
+                        <div class="form-grid">
+
+                            <div class="campo">
+                                <label for="nombreProducto">Nombre del producto</label>
+                                <input
+                                    type="text"
+                                    id="nombreProducto"
+                                    placeholder="Ej. Torta de chocolate"
+                                    maxlength="80"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo">
+                                <label for="precioProducto">Precio (S/)</label>
+                                <input
+                                    type="number"
+                                    id="precioProducto"
+                                    placeholder="Ej. 45.00"
+                                    min="0.01"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <div class="campo campo-completo">
+                                <label for="descripcionProducto">Descripción</label>
+                                <textarea
+                                    id="descripcionProducto"
+                                    placeholder="Describe el producto"
+                                    maxlength="250"
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <div class="campo campo-completo">
+                                <label for="imagenProducto">Imagen del producto</label>
+                                <input type="file" id="imagenProducto" accept="image/png, image/jpeg, image/webp" required>
+                                <small>PNG, JPG o WEBP. Máximo 2 MB.</small>
+                                <img id="vistaPrevia" class="vista-previa oculto" alt="Vista previa de la imagen seleccionada">
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn-guardar">
+                            Registrar producto
+                        </button>
+
+                        <p id="mensajeProducto" class="mensaje"></p>
+
+                    </form>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Lista de productos</h3>
+
+                    <div class="tabla-contenedor">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Producto</th>
+                                    <th>Descripción</th>
+                                    <th>Precio</th>
+                                    <th>Imagen</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tablaProductos">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="sinProductos" class="sin-productos">
+                        Todavía no hay productos registrados.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PEDIDOS -->
+            <section id="pedidos" class="panel seccion-pedidos">
+
+                <h2 class="titulo-seccion">Administrar pedidos</h2>
+
+                <p>
+                    Aquí se podrá consultar y gestionar los pedidos
+                    realizados por los clientes.
+                </p>
+
+                <p class="aviso">
+                    Módulo pendiente de conexión.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/datos.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>

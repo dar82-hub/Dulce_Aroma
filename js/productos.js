@@ -78,6 +78,22 @@ function mostrarProductos(lista) {
   actualizarContador(lista.length);
 }
 
+function mostrarListaDePrecios() {
+  const cuerpoTabla = document.querySelector(".table_container tbody");
+  if (!cuerpoTabla) return;
+
+  cuerpoTabla.innerHTML = "";
+  productos.forEach(function (producto) {
+    const fila = document.createElement("tr");
+    [producto.nombre, producto.descripcion, formatoPrecio(producto.precio)].forEach(function (valor) {
+      const celda = document.createElement("td");
+      celda.textContent = valor;
+      fila.appendChild(celda);
+    });
+    cuerpoTabla.appendChild(fila);
+  });
+}
+
 buscador.addEventListener("input", function () {
   const termino = normalizar(buscador.value);
   const filtrados = productos.filter(function (producto) {
@@ -88,3 +104,4 @@ buscador.addEventListener("input", function () {
 });
 
 mostrarProductos(productos);
+mostrarListaDePrecios();
