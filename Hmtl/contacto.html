@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Dulce Aroma - Contacto</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pastelería artesanal de tortas y postres">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link href="../Estilos/estilos.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="fondo-contacto">
+
+  <nav>
+    <button type="button" class="nav-boton" id="botonMenu" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i> Menú</button>
+    <a href="index.html" class="nav-enlace desaparece"><i class="fa-solid fa-house"></i>Inicio</a>
+    <a href="productos.html" class="nav-enlace desaparece"><i class="fa-solid fa-cake-candles"></i>Productos</a>
+    <a href="contacto.html" class="nav-enlace activo desaparece"><i class="fa-solid fa-envelope"></i>Contáctenos</a>
+  </nav>
+
+  <section id="contactenos" class="contacto-contenedor">
+    <form id="formularioContacto" class="formulario" novalidate>
+      <h1 class="formulario_titulo">Haz tu pedido</h1>
+ 
+      <label for="nombre" class="formulario_label">Nombres</label>
+      <input type="text" id="nombre" name="nombre" class="formulario_input" placeholder="Tu nombre completo" autocomplete="name">
+      <span class="error" id="nombreError"></span>
+
+      <label for="email" class="formulario_label">Correo</label>
+      <input type="email" id="email" name="email" class="formulario_input" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+      <span class="error" id="emailError"></span>
+
+      <label for="telefono" class="formulario_label">Celular</label>
+      <input type="tel" id="telefono" name="telefono" class="formulario_input" placeholder="9XX XXX XXX" inputmode="numeric" autocomplete="tel">
+      <span class="error" id="telefonoError"></span>
+
+      <label for="producto" class="formulario_label">Producto de interés</label>
+      <select id="producto" name="producto" class="formulario_input"></select>
+      <span class="error" id="productoError"></span>
+
+      <div class="fila-doble">
+        <div>
+          <label for="cantidad" class="formulario_label">Cantidad</label>
+          <input type="number" id="cantidad" name="cantidad" class="formulario_input" min="1" max="50" value="1">
+          <span class="error" id="cantidadError"></span>
+        </div>
+        <div>
+          <label for="fecha" class="formulario_label">Fecha de entrega</label>
+          <input type="date" id="fecha" name="fecha" class="formulario_input">
+          <span class="error" id="fechaError"></span>
+        </div>
+      </div>
+      <p class="total-estimado" id="totalEstimado" aria-live="polite"></p>
+
+      <span class="formulario_label">Tipo de entrega</span>
+      <div class="opciones-entrega">
+        <label><input type="radio" name="entrega" value="recojo" checked> Recojo en tienda</label>
+        <label><input type="radio" name="entrega" value="delivery"> Delivery</label>
+      </div>
+
+      <div id="grupoDireccion" class="oculto">
+        <label for="direccion" class="formulario_label">Dirección de entrega</label>
+        <input type="text" id="direccion" name="direccion" class="formulario_input" placeholder="Calle, número, distrito" autocomplete="street-address">
+        <span class="error" id="direccionError"></span>
+      </div>
+
+      <label for="mensaje" class="formulario_label">Mensaje (opcional)</label>
+      <textarea id="mensaje" name="mensaje" rows="4" class="formulario_input" placeholder="Tamaño, dedicatoria, indicaciones especiales..."></textarea>
+      <span class="error" id="mensajeError"></span>
+
+      <button type="submit" class="formulario_submit"><i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp</button>
+    </form>
+
+    <div class="info-contacto">
+      <h2>Visítanos o escríbenos</h2>
+      <ul>
+        <li><i class="fa-solid fa-location-dot"></i><span>Av. Nicolas Ayllon - Ate - Lima</span></li>
+        <li><i class="fa-solid fa-phone"></i><span>Celular: 920 451 761</span></li>
+        <li><i class="fa-brands fa-whatsapp"></i><span>Pedidos por WhatsApp</span></li>
+      </ul>
+      <a href="https://wa.me/51920451761" class="btn-detalle" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Escribir ahora</a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    Av. Nicolas Ayllon - Celular: 920 451 761 - Ate - Lima
+    <br>
+    Visita nuestras redes sociales.
+    <div class="contenedor">
+      <a href="https://www.facebook.com/profile.php?id=61595141288632" class="facebook" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://wa.me/51920451761" class="whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/dulcearomaexp/" class="instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="popup popup-exito" id="popupExito" role="dialog" aria-modal="true" aria-labelledby="exitoTitulo" tabindex="-1">
+    <button type="button" class="popup-cerrar" data-cerrar aria-label="Cerrar ventana"><i class="fa-solid fa-xmark"></i></button>
+    <i class="fa-solid fa-circle-check popup-icono"></i>
+    <h2 id="exitoTitulo" class="popup-titulo">¡Pedido listo!</h2>
+    <p id="exitoTexto" class="popup-descripcion"></p>
+    <div class="popup-acciones">
+      <a id="exitoWhatsApp" href="#" class="btn-detalle" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp</a>
+      <button type="button" class="btn-secundario" data-cerrar>Cerrar</button>
+    </div>
+  </div>
+
+  <script src="../js/datos.js"></script>
+  <script src="../js/popup.js"></script>
+  <script src="../js/formulario.js"></script>
+  <script src="../js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Dulce Aroma - Productos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pastelería artesanal de tortas y postres">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <link href="../Estilos/estilos.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+  <nav>
+    <button type="button" class="nav-boton" id="botonMenu" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i> Menú</button>
+    <a href="index.html" class="nav-enlace desaparece"><i class="fa-solid fa-house"></i>Inicio</a>
+    <a href="productos.html" class="nav-enlace activo desaparece"><i class="fa-solid fa-cake-candles"></i>Productos</a>
+    <a href="contacto.html" class="nav-enlace desaparece"><i class="fa-solid fa-envelope"></i>Contáctenos</a>
+  </nav>
+
+  <div class="contenido">
+    <h1 class="titulo">Nuestros productos</h1>
+    <p class="parrafo">Elige tu favorito, búscalo por nombre y haz tu pedido en un momento.</p>
+  </div>
+
+  <div class="buscador">
+    <label for="buscar" class="sr-only">Buscar producto</label>
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" id="buscar" placeholder="Buscar producto..." autocomplete="off">
+  </div>
+  <p class="contador" id="contador" aria-live="polite"></p>
+
+  <section id="productos" class="producto"></section>
+
+  <h2 class="titulo">Lista completa de precios</h2>
+  <div class="table_container">
+    <table>
+      <caption>Todos nuestros productos disponibles</caption>
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Descripción</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Torta Tres Leches</td>
+          <td>Bizcochuelo de vainilla humedecido con tres tipos de leche, relleno de manjar blanco y cubierto con crema chantilly y canela</td>
+          <td>S/ 12.00</td>
+        </tr>
+        <tr>
+          <td>Torta de Chocolate con Manjar</td>
+          <td>Bizcochuelo húmedo de chocolate, relleno de manjar blanco y fudge de chocolate, decorado con chocolate rallado</td>
+          <td>S/ 14.00</td>
+        </tr>
+        <tr>
+          <td>Torta de Lúcuma</td>
+          <td>Bizcochuelo de vainilla con mousse de lúcuma, relleno de manjar blanco y cobertura de crema</td>
+          <td>S/ 15.00</td>
+        </tr>
+        <tr>
+          <td>Suspiro a la Limeña</td>
+          <td>Cremoso dulce de leche y yemas, cubierto con merengue italiano, canela y un toque de oporto</td>
+          <td>S/ 10.00</td>
+        </tr>
+        <tr>
+          <td>Cupcake de Chocolate y Manjar</td>
+          <td>Cupcake de chocolate relleno de manjar blanco, cubierto con crema de chocolate y decorado con chispas</td>
+          <td>S/ 8.00</td>
+        </tr>
+        <tr>
+          <td>Pay de Maracuyá</td>
+          <td>Base crocante de galleta, relleno cremoso de maracuyá y cobertura suave de merengue</td>
+          <td>S/ 10.00</td>
+        </tr>
+        <tr>
+          <td>Cheesecake de Fresa</td>
+          <td>Base de galleta, crema de queso suave y cobertura de salsa de fresa natural</td>
+          <td>S/ 12.00</td>
+        </tr>
+        <tr>
+          <td>Pie de Limón</td>
+          <td>Base crocante de galleta, relleno cremoso de limón y cubierta de merengue italiano</td>
+          <td>S/ 10.00</td>
+        </tr>
+        <tr>
+          <td>Torta de Coco y Manjar</td>
+          <td>Bizcochuelo de vainilla con relleno de manjar blanco, crema de coco y coco rallado</td>
+          <td>S/ 14.00</td>
+        </tr>
+        <tr>
+          <td>Alfajores con Manjar Blanco</td>
+          <td>Dos galletas suaves y delicadas unidas con abundante manjar blanco y espolvoreadas con azúcar en polvo</td>
+          <td>S/ 6.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="pie">
+    Av. Nicolas Ayllon - Celular: 920 451 761 - Ate - Lima
+    <br>
+    Visita nuestras redes sociales.
+    <div class="contenedor">
+      <a href="https://www.facebook.com/profile.php?id=61595141288632" class="facebook" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+      <a href="https://wa.me/51920451761" class="whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/dulcearomaexp/" class="instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="popup" id="popupPedido" role="dialog" aria-modal="true" aria-labelledby="pedidoNombre" tabindex="-1">
+    <button type="button" class="popup-cerrar" data-cerrar aria-label="Cerrar ventana"><i class="fa-solid fa-xmark"></i></button>
+    <img id="pedidoImagen" class="popup-imagen" src="" alt="">
+    <h2 id="pedidoNombre" class="popup-titulo"></h2>
+    <p id="pedidoDescripcion" class="popup-descripcion"></p>
+    <p id="pedidoPrecio" class="precio"></p>
+
+    <div class="cantidad-control">
+      <label for="pedidoCantidad" class="formulario_label">Cantidad</label>
+      <div class="cantidad-botones">
+        <button type="button" id="pedidoMenos" aria-label="Disminuir cantidad">&minus;</button>
+        <input type="number" id="pedidoCantidad" min="1" max="50" value="1">
+        <button type="button" id="pedidoMas" aria-label="Aumentar cantidad">+</button>
+      </div>
+    </div>
+
+    <label for="pedidoDedicatoria" class="formulario_label">Dedicatoria (opcional)</label>
+    <input type="text" id="pedidoDedicatoria" class="formulario_input" maxlength="60" placeholder="Ejemplo: Feliz cumpleaños, Ana">
+
+    <p class="popup-total">Total: <strong id="pedidoTotal"></strong></p>
+
+    <div class="popup-acciones">
+      <button type="button" class="btn-detalle" id="pedidoConfirmar"><i class="fa-brands fa-whatsapp"></i> Confirmar por WhatsApp</button>
+      <button type="button" class="btn-secundario" data-cerrar>Cancelar</button>
+    </div>
+    <a id="pedidoContacto" href="contacto.html" class="popup-enlace">Prefiero llenar el formulario de contacto</a>
+  </div>
+
+  <script src="../js/datos.js"></script>
+  <script src="../js/popup.js"></script>
+  <script src="../js/pedido.js"></script>
+  <script src="../js/productos.js"></script>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
